@@ -1,0 +1,76 @@
+TRAFFIC DEMAND PREDICTION – SOLUTION APPROACH
+
+1. PROBLEM STATEMENT
+Predict the continuous target variable 'demand' for unseen test data using historical traffic and road-condition information.
+
+2. DATA PREPROCESSING
+- Loaded train.csv and test.csv using pandas.
+- Converted timestamps into total minutes from midnight.
+- Handled missing values using median imputation.
+- Encoded categorical features using Label Encoding.
+- Decoded geohash values into latitude and longitude coordinates.
+
+3. FEATURE ENGINEERING
+
+Time-Based Features:
+- minutes
+- hour
+- minute_of_hour
+- hour_sin
+- hour_cos
+- day_sin
+- day_cos
+- is_peak
+- is_night
+
+Location-Based Features:
+- latitude
+- longitude
+- geo_mean_demand
+
+Historical Demand Features:
+- demand_lag_sametime
+- minutes_mean_demand
+
+Traffic Behaviour Features:
+- RoadType encoding
+- Weather encoding
+- LargeVehicles encoding
+- Landmarks encoding
+
+4. MACHINE LEARNING MODELS
+
+Base Models:
+- XGBoost Regressor
+- LightGBM Regressor
+- CatBoost Regressor
+- Random Forest Regressor
+- Extra Trees Regressor
+
+Validation Strategy:
+- 5-Fold Cross Validation
+
+Ensembling:
+- Ridge Regression Stacking
+- Simple Averaging Ensemble
+
+Final Prediction:
+The better performing ensemble between stacking and averaging was selected for final submission.
+
+5. LIBRARIES USED
+
+- pandas
+- numpy
+- scikit-learn
+- xgboost
+- lightgbm
+- catboost
+- geohash2
+
+6. OUTPUT
+
+Generated submission.csv with:
+- Index
+- demand
+
+The demand values were clipped to the valid range [0,1].
